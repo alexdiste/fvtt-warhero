@@ -129,6 +129,29 @@ export const WARHERO_CONFIG = {
     gargantuan: "WH.ui.gargantuan"
   },
 
+  // Actor kinds are orthogonal to actor.type (which is always "character").
+  // The kind drives which identity fields and progression mechanics apply.
+  actorKinds: {
+    pc: "WH.ui.kindPC",
+    summon: "WH.ui.kindSummon",
+    monster: "WH.ui.kindMonster",
+    animal: "WH.ui.kindAnimal",
+    pet: "WH.ui.kindPet"
+  },
+
+  // Per-kind capabilities. Kept as a single table so behavior is easy to tune.
+  //   progression:  XP/level scaling (XP field + derived level)
+  //   classes:      race class / secondary class identity fields
+  //   money:        money total and money items
+  //   hpDefFormula: HP and Defence computed from formulas (false = manual entry)
+  actorKindTraits: {
+    pc: { progression: true, classes: true, money: true, hpDefFormula: true },
+    summon: { progression: false, classes: false, money: false, hpDefFormula: true },
+    monster: { progression: true, classes: false, money: true, hpDefFormula: false },
+    animal: { progression: false, classes: false, money: false, hpDefFormula: true },
+    pet: { progression: false, classes: false, money: false, hpDefFormula: true }
+  },
+
   statValueOptions: {
     "0": "0",
     "1": "1",

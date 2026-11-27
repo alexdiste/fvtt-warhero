@@ -860,3 +860,48 @@
 .warhero-location-overflow {
   background-color: #3e0101;
 }
+.actor-name-row {
+  align-items: center;
+  gap: 0.5rem;
+}
+.actor-name-row .charname {
+  flex: 1;
+}
+.actor-kind-badge {
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 0.78em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ecf0f1;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.actor-kind-badge.kind-pc {
+  background: #1f4f7a;
+  border-color: #3d7bb0;
+}
+.actor-kind-badge.kind-summon {
+  background: #4b2a6b;
+  border-color: #7a4fa8;
+}
+.actor-kind-badge.kind-monster {
+  background: #5c1010;
+  border-color: #a33333;
+}
+.actor-kind-badge.kind-animal {
+  background: #2f5a2f;
+  border-color: #4f8a4f;
+}
+.actor-kind-badge.kind-pet {
+  background: #7a5a1f;
+  border-color: #b08a3d;
+}
+.actor-kind-select-wrapper {
+  flex: 0 0 auto;
+}
+.actor-kind-select {
+  width: auto;
+}

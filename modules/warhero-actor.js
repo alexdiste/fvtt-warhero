@@ -98,6 +98,12 @@ export class WarheroActor extends Actor {
   /* -------------------------------------------- */
   _preUpdate(changed, options, user) {
     if (changed.system) {
+      // A kind change invalidates any pet manual HP/Defence override.
+      if ((changed.system.kind !== undefined) && (changed.system.kind !== this.system?.kind)) {
+        changed.system.hpManual = false;
+        changed.system.defManual = false;
+      }
+
       const additiveChanges = new Map();
       for (const effect of this.allApplicableEffects()) {
         if (effect.disabled) continue;
@@ -112,7 +118,23 @@ export class WarheroActor extends Actor {
           additiveChanges.set(path, prev + value);
         }
       }
-      const computedPaths = new Set(["system.attributes.hp.max", "system.attributes.mana.max", "system.attributes.def.value", "system.attributes.def.max"]);
+
+      // Derived paths recomputed in CharacterData#prepareDerivedData may ignore
+      // the additive delta because the stored value is irrelevant. Manual stats
+      // must store the base value, otherwise the effect compounds on every save.
+      const kind = changed.system.kind ?? this.system?.kind ?? "pc";
+      const hpManual = changed.system.hpManual ?? this.system?.hpManual ?? false;
+      const defManual = changed.system.defManual ?? this.system?.defManual ?? false;
+      const hpComputed = (kind !== "monster") && !(kind === "pet" && hpManual);
+      const defComputed = (kind !== "monster") && !(kind === "pet" && defManual);
+      const computedPaths = new Set();
+      if (hpComputed) computedPaths.add("system.attributes.hp.max");
+      if (defComputed) {
+        computedPaths.add("system.attributes.def.value");
+        computedPaths.add("system.attributes.def.max");
+      }
+      if (kind === "pc") computedPaths.add("system.attributes.mana.max");
+
       for (const [path, delta] of additiveChanges) {
         if (delta === 0) continue;
         if (computedPaths.has(path)) continue;
@@ -798,7 +820,9 @@ async resetAllSkillUses(askConfirmation = true) {
     // model is fully populated — optional chaining on the read is not enough;
     // the write target must also be guarded.
     let xpValue = this.system?.secondary?.xp?.value ?? 0;
-    let calculated_level = 1 + Math.floor(xpValue / 10);
+    // Only progressing kinds (PC, monster) scale with XP; others stay level 1.
+    let hasProgression = this.system?.hasProgression ?? true;
+    let calculated_level = hasProgression ? 1 + Math.floor(xpValue / 10) : 1;
     if (this.system?.secondary?.xp) {
       this.system.secondary.xp.level = calculated_level;
     }

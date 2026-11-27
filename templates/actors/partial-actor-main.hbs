@@ -18,6 +18,7 @@
 
       <div class="ability-item">
         <ul>
+          {{#if system.hasProgression}}
           <li class="item flexrow list-item item-stat-roll" data-attr-key="{{ key }}">
             <span class="item-field-label-vlong" name="{{ key }}">
               <h4 class="item-field-label-vlong">
@@ -26,11 +27,14 @@
             </span>
             <span class="item-field-label-long">{{ hpprogression }}</span>
           </li>
+          {{/if}}
 
           {{#each system.secondary as |second key|}}
           {{#if (not second.iscombat)}}
+          {{#if (or (not second.islevel) @root.system.hasProgression)}}
           {{> systems/fvtt-warhero/templates/actors/partial-actor-stat-block.hbs stat=second key=key path="secondary"
           fieldClass="item-field-label-vlong"}}
+          {{/if}}
           {{/if}}
           {{/each}}
         </ul>

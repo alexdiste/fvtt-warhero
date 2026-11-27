@@ -1,6 +1,9 @@
 <section class="fvtt-warhero  sheet-header sheet-header-actor">
   <div class="header-fields">
-    <h1 class="charname margin-right"><input name="name" type="text" value="{{name}}" placeholder="Name" /></h1>
+    <div class="flexrow actor-name-row">
+      <h1 class="charname margin-right"><input name="name" type="text" value="{{name}}" placeholder="Name" /></h1>
+      <span class="actor-kind-badge kind-{{system.kind}}">{{kindLabel}}</span>
+    </div>
     <div class="flexrow">
       <img class="profile-img" src="{{img}}" data-edit="img" data-action="editImage" data-tooltip="{{actor.name}}"
         title="{{name}}" />
@@ -31,6 +34,7 @@
                     src="systems/fvtt-warhero/images/icons/dwarf-face.svg"></a>
                 {{/if}}
               </li>
+              {{#if system.hasClasses}}
               <li class="item flexrow list-item " data-item-id="{{mainClass._id}}">
                 <label class="item-field-label-medium">{{localize "WH.ui.class"}}</label>
                 {{#if mainClass}}
@@ -59,6 +63,7 @@
                     src="systems/fvtt-warhero/images/icons/elf-helmet.svg"></a>
                 {{/if}}
               </li>
+              {{/if}}
               <li class="item flexrow list-item">
                 <label class="item-field-label-medium">{{localize "WH.ui.religion"}}</label>
                 <input type="text" class="item-field-label-medium" name="system.biodata.religion"
@@ -83,6 +88,16 @@
           </div>
           {{/if}}
           {{/each}}
+          <label class="actor-kind-select-wrapper" data-tooltip="{{localize "WH.ui.kind"}}">
+            <select class="actor-kind-select" name="system.kind" data-dtype="String">
+              {{selectOptions config.actorKinds selected=system.kind localize=true}}
+            </select>
+          </label>
+          {{#if (and system.isPet (or system.hpManual system.defManual))}}
+          <button type="button" class="actor-sheet-button" data-action="reset-hpdef" data-tooltip="{{localize "WH.ui.resetHpDef"}}">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+          {{/if}}
           <button type="button" class="actor-sheet-button" data-action="actor-sleep">{{localize "WH.ui.actorSleep"}}</button>
         </div>
       </div>

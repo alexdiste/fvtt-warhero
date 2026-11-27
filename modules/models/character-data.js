@@ -20,6 +20,28 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
    */
   static defineSchema() {
     return {
+      // Actor kind (orthogonal to the Foundry actor type). Drives which
+      // identity fields and progression mechanics apply to this actor.
+      kind: new fields.StringField({
+        initial: "pc",
+        required: false,
+        blank: false,
+        choices: foundry.utils.deepClone(WARHERO_CONFIG.actorKinds),
+        label: "WH.ui.kind",
+        hint: "WH.ui.kindHint"
+      }),
+
+      // Set when the user manually overrides the derived HP or Defence value
+      // (currently used by pets so each formula stops independently once edited).
+      hpManual: new fields.BooleanField({
+        initial: false,
+        required: false
+      }),
+      defManual: new fields.BooleanField({
+        initial: false,
+        required: false
+      }),
+
       // Biographical data
       biodata: new fields.SchemaField({
         class: new fields.StringField({
@@ -224,7 +246,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
           style: new fields.StringField({ initial: "edit", required: false }),
           hasmax: new fields.BooleanField({ initial: true, required: false }),
           isheader: new fields.BooleanField({ initial: true, required: false }),
-          max: new fields.NumberField({ initial: 3, required: false, integer: true }),
+          max: new fields.NumberField({ initial: 0, required: false, integer: true }),
           value: new fields.NumberField({ initial: 3, required: false, integer: true })
         }),
         ini: new fields.SchemaField({
@@ -451,54 +473,105 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    // ── hp.max ──────────────────────────────────────────────
-    // Formula: 30 + STR×10 + raceHpPerLvl×(level-1) + direct ADD effects
+    // ── Actor kind capabilities ────────────────────────────────
+    // Expose booleans so sheets and calculations can branch on the kind
+    // without re-reading the trait table everywhere.
+    const kindTraits = WARHERO_CONFIG.actorKindTraits[this.kind]
+      ?? WARHERO_CONFIG.actorKindTraits.pc;
+    this.actorKindTraits = { ...kindTraits };
+    this.isPC = this.kind === "pc";
+    this.isSummon = this.kind === "summon";
+    this.isMonster = this.kind === "monster";
+    this.isAnimal = this.kind === "animal";
+    this.isPet = this.kind === "pet";
+    this.hasProgression = kindTraits.progression;
+    this.hasClasses = kindTraits.classes;
+    this.hasMoney = kindTraits.money;
+    this.hpDefFormula = kindTraits.hpDefFormula;
+
+    // ── HP / Defence ─────────────────────────────────────────
+    // Kind-specific rules:
+    //   pet:                HP = 5 + 5×STR (STR clipped at 0), Defence = 14 + DEX.
+    //                       Editable: editing HP or Defence freezes only that stat
+    //                       (hpManual / defManual).
+    //   monster:            fully manual (no formula).
+    //   pc/summon/animal:   HP = 30 + STR×10 + race progression, Defence = 12 + DEX.
     //
-    // All reads happen after applyActiveEffects() has mutated the
-    // actor system, so STR buffs/debuffs flow through automatically.
-    // Level is computed inline because setLevel() (which also does
-    // this) runs later in WarheroActor.prepareDerivedData().
+    // Stat reads happen after applyActiveEffects(), so buffs/debuffs flow through.
+    // Level is computed inline because setLevel() runs later in WarheroActor.
+    if (this.kind === "pet") {
+      if (!this.hpManual) {
+        const petStr = Math.max(0, this.statistics?.str?.value ?? 0);
+        this.attributes.hp.max = 5 + 5 * petStr
+          + this._getAdditiveEffectTotal("system.attributes.hp.max");
+      }
+      if (!this.defManual) {
+        const petDex = Math.max(0, this.statistics?.dex?.value ?? 0);
+        const petDefEffects = this._getAdditiveEffectTotal("system.attributes.def.value");
+        this.attributes.def.value = 14 + petDex + petDefEffects;
+        this.attributes.def.max = 14 + petDex + petDefEffects;
+      }
+      if (this.attributes.hp.max > 0) {
+        this.attributes.hp.value = Math.min(this.attributes.hp.value, this.attributes.hp.max);
+      }
+      this.attributes.hp.maxLocked = false;
+    } else if (this.hpDefFormula) {
+      // Read post-effects STR
+      const postStr = this.statistics?.str?.value ?? 0;
 
-    // Read post-effects STR
-    const postStr = this.statistics?.str?.value ?? 0;
+      // Race HP progression (high=6, medium=4, low=2 — from race-data.js)
+      const raceItem = this.parent?.items?.find(i => i.type === "race");
+      const raceHpPerLvl = raceItem?.system?.hpProgressionValue ?? 0;
 
-    // Race HP progression (high=6, medium=4, low=2 — from race-data.js)
-    const raceItem = this.parent?.items?.find(i => i.type === "race");
-    const raceHpPerLvl = raceItem?.system?.hpProgressionValue ?? 0;
+      // Level derived from XP — only kinds with progression scale with XP.
+      const xpVal = this.secondary?.xp?.value ?? 0;
+      const level = this.hasProgression ? 1 + Math.floor(xpVal / 10) : 1;
 
-    // Level derived from XP
-    const xpVal = this.secondary?.xp?.value ?? 0;
-    const level = 1 + Math.floor(xpVal / 10);
+      this.attributes.hp.max = 30
+        + Math.max(0, postStr) * 10
+        + raceHpPerLvl * Math.max(0, level - 1);
 
-    this.attributes.hp.max = 30
-      + Math.max(0, postStr) * 10
-      + raceHpPerLvl * Math.max(0, level - 1);
+      // Sum direct ADD effects targeting system.attributes.hp.max
+      this.attributes.hp.max += this._getAdditiveEffectTotal("system.attributes.hp.max");
 
-    // Sum direct ADD effects targeting system.attributes.hp.max
-    this.attributes.hp.max += this._getAdditiveEffectTotal("system.attributes.hp.max");
+      // Clamp current value to the effective max
+      if (this.attributes.hp.max > 0) {
+        this.attributes.hp.value = Math.min(this.attributes.hp.value, this.attributes.hp.max);
+      }
+      this.attributes.hp.maxLocked = true;
 
-    // Clamp current value to the effective max
-    if (this.attributes.hp.max > 0) {
-      this.attributes.hp.value = Math.min(this.attributes.hp.value, this.attributes.hp.max);
+      // Defence = 12 + post-effects DEX + direct ADD effects
+      const postDex = this.statistics?.dex?.value ?? 0;
+      const defBase = 12 + Math.max(0, postDex);
+      const defEffects = this._getAdditiveEffectTotal("system.attributes.def.value");
+      this.attributes.def.value = defBase + defEffects;
+      this.attributes.def.max = defBase + defEffects;
+    } else {
+      // Manual HP/Defence (monster).
+      this.attributes.hp.maxLocked = false;
+      if (this.attributes.hp.max > 0) {
+        this.attributes.hp.value = Math.min(this.attributes.hp.value, this.attributes.hp.max);
+      }
     }
-    this.attributes.hp.maxLocked = true;
 
     // Mana max = 3 + post-effects MIND value + direct ADD effects
-    const postMin = this.statistics?.min?.value ?? 0;
-    const manaDirectEffects = this._getAdditiveEffectTotal("system.attributes.mana.max");
-    this.attributes.mana.max = 3 + Math.max(0, postMin) + manaDirectEffects;
+    // Only PCs get this default; other kinds have no mana default (manual entry).
+    if (this.kind === "pc") {
+      const postMin = this.statistics?.min?.value ?? 0;
+      const manaDirectEffects = this._getAdditiveEffectTotal("system.attributes.mana.max");
+      this.attributes.mana.max = 3 + Math.max(0, postMin) + manaDirectEffects;
 
-    if (this.attributes.mana.max > 0) {
-      this.attributes.mana.value = Math.min(this.attributes.mana.value, this.attributes.mana.max);
+      if (this.attributes.mana.max > 0) {
+        this.attributes.mana.value = Math.min(this.attributes.mana.value, this.attributes.mana.max);
+      }
+      this.attributes.mana.maxLocked = true;
+    } else {
+      // No default for summons/monsters/animals/pets: keep entered values editable.
+      this.attributes.mana.maxLocked = false;
+      if (this.attributes.mana.max > 0) {
+        this.attributes.mana.value = Math.min(this.attributes.mana.value, this.attributes.mana.max);
+      }
     }
-    this.attributes.mana.maxLocked = true;
-
-    // Defence = 12 + post-effects DEX + direct ADD effects
-    const postDex = this.statistics?.dex?.value ?? 0;
-    const defBase = 12 + Math.max(0, postDex);
-    const defEffects = this._getAdditiveEffectTotal("system.attributes.def.value");
-    this.attributes.def.value = defBase + defEffects;
-    this.attributes.def.max = defBase + defEffects;
 
     // Calculate resource usage
     this._calculateResourceUsage();

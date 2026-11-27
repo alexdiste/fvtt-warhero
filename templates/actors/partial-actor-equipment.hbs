@@ -4,7 +4,9 @@
   <div>
 
     <div class="flexrow equipment-header-top">
+      {{#if system.hasMoney}}
       <label class="">{{localize "WH.ui.totalmoney"}} : {{totalMoney}}</label>
+      {{/if}}
       <label><input type="checkbox" data-action="toggle-empty-slots"> {{localize "WH.ui.hideemptyslots"}}</label>
       <button type="button" class="item-filter-label" data-action="restore-charges"><i class="fa-solid fa-rotate-left"></i> {{localize "WH.ui.restorecharges"}}</button>
     </div>
@@ -24,7 +26,9 @@
         <option value="poison">{{localize "WH.ui.poison"}}</option>
         <option value="trap">{{localize "WH.ui.trap"}}</option>
         <option value="classitem">{{localize "WH.ui.classitem"}}</option>
+        {{#if system.hasMoney}}
         <option value="money">{{localize "WH.ui.money"}}</option>
+        {{/if}}
       </select>
       <label class="item-filter-label"><input type="checkbox" class="item-filter-equipped"> {{localize "WH.ui.equipped"}}</label>
       <label class="item-filter-label"><input type="checkbox" class="item-filter-has-charge"> {{localize "WH.ui.hascharge"}}</label>

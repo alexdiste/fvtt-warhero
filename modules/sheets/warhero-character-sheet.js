@@ -34,6 +34,7 @@ export class WarheroCharacterSheet extends WarheroActorSheet {
       "use-charge": WarheroCharacterSheet.#onUseCharge,
       "item-consume": WarheroCharacterSheet.#onConsumeItem,
       "restore-charges": WarheroCharacterSheet.#onRestoreCharges,
+      "reset-hpdef": WarheroCharacterSheet.#onResetHpDef,
     }
   }
 
@@ -66,6 +67,17 @@ export class WarheroCharacterSheet extends WarheroActorSheet {
     );
     await WarheroUtility.createChatWithRollMode(this.actor.name, { content });
     this.render();
+  }
+
+  /* -------------------------------------------- */
+  /**
+   * Re-enable the pet HP/Defence formula after a manual override.
+   * @param {Event} event - The triggering event
+   * @param {HTMLElement} target - The target element
+   */
+  static async #onResetHpDef(event, target) {
+    event.preventDefault();
+    await this.document.update({ "system.hpManual": false, "system.defManual": false });
   }
 
   /** @override */
@@ -148,6 +160,10 @@ export class WarheroCharacterSheet extends WarheroActorSheet {
       title: this.title,
       id: this.actor.id,
       type: this.actor.type,
+      kindLabel: game.i18n.localize(
+        game.system.warhero.config.actorKinds[this.actor.system.kind]
+        ?? "WH.ui.kindPC"
+      ),
       img: this.actor.img,
       name: this.actor.name,
       editable: this.isEditable,
@@ -569,6 +585,23 @@ export class WarheroCharacterSheet extends WarheroActorSheet {
     this.element.addEventListener("click", WarheroCharacterSheet.#onClearFilterSearch.bind(this));
     this.element.addEventListener("input", WarheroCharacterSheet.#onFilterSkillsPowers.bind(this));
     this.element.addEventListener("change", WarheroCharacterSheet.#onFilterSkillsPowers.bind(this));
+  }
+
+  /**
+   * Set the pet manual-stat flag in the same submission as the edited value,
+   * so the derived-data pipeline sees both together and stores a clean base.
+   * @override
+   */
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData);
+    if (this.document.system?.kind === "pet" && submitData.system) {
+      const name = event?.target?.name;
+      if (name === "system.attributes.hp.max") submitData.system.hpManual = true;
+      if (name === "system.attributes.def.value" || name === "system.attributes.def.max") {
+        submitData.system.defManual = true;
+      }
+    }
+    return submitData;
   }
 
   /**
