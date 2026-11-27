@@ -41,9 +41,9 @@ jobs:
 
       - name: Compile Packs
         run: |
-          for dir in ./src/packs/*/ ; do            
+          mkdir -p packs
+          for dir in ./src/packs/*/ ; do
             packname=$(basename "$dir")
-            
             fvtt package pack -n "$packname" --in "src/packs/$packname/_source" --out "packs" --id "fvtt-warhero" --type "System" --yaml
           done
 
@@ -55,8 +55,8 @@ jobs:
 
       - name: Create Clean Zip
         run: |
-          zip -r ${{ steps.vars.outputs.zip_name }} . \
-          -x ".*" "*/.*" "scripts/*" "src/**" "src/*" \
+          zip -r ${{ steps.vars.outputs.zip_name }} system.json template.json packs/ \
+          -x ".*" "*/.*" "scripts/*" "src/*" "src/**" \
           -x "package.json" "fvtt-warhero*.zip" "docs/*" "changelog.md" \
           -x ".github/*" ".git/*"
 
