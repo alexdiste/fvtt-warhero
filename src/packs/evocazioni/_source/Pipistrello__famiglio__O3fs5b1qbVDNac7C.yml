@@ -217,6 +217,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: pet
 prototypeToken:
   name: Pipistrello (famiglio)
   displayName: 0
@@ -314,12 +315,12 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.20'
+  systemVersion: 14.88.28
   createdTime: 1759987909732
-  modifiedTime: 1760071211215
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932249785
+  lastModifiedBy: guOwSDi78TuzUGFU
 _id: O3fs5b1qbVDNac7C
 sort: 150000
 _key: '!actors!O3fs5b1qbVDNac7C'

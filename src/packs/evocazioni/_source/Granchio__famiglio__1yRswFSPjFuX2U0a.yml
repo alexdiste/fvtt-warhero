@@ -292,6 +292,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: pet
 prototypeToken:
   name: Granchio (famiglio)
   displayName: 0
@@ -386,12 +387,12 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.20'
+  systemVersion: 14.88.28
   createdTime: 1759987913134
-  modifiedTime: 1760072384700
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932236970
+  lastModifiedBy: guOwSDi78TuzUGFU
 _id: 1yRswFSPjFuX2U0a
 sort: 125000
 _key: '!actors!1yRswFSPjFuX2U0a'

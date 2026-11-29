@@ -57,7 +57,7 @@ system:
       hasmax: true
       isheader: true
       max: 60
-      value: 60
+      value: 30
     knowledge:
       label: WH.ui.Knowledge
       abbrev: knowledge
@@ -201,6 +201,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: pc
 prototypeToken:
   name: Burattino enorme (burattino)
   displayName: 30
@@ -208,8 +209,7 @@ prototypeToken:
   appendNumber: false
   prependAdjective: false
   texture:
-    src: >-
-      imports/tokens/top_view/FA_Tokens/Creatures/Construct/Scarecrow_Medium_Construct_03.webp
+    src: imports/tokens/top_view/FA_Tokens/Creatures/Construct/Scarecrow_Medium_Construct_03.webp
     scaleX: 1
     scaleY: 1
     tint: '#ffffff'
@@ -299,11 +299,11 @@ flags:
   core: {}
 _stats:
   systemId: fvtt-warhero
-  systemVersion: 11.2.1
-  coreVersion: '14.360'
+  systemVersion: 14.88.28
+  coreVersion: '14.371'
   createdTime: 1704869204734
-  modifiedTime: 1759987933027
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932295163
+  lastModifiedBy: guOwSDi78TuzUGFU
   compendiumSource: null
   duplicateSource: null
   exportSource: null

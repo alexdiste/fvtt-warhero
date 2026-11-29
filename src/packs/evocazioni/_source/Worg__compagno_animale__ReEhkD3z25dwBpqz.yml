@@ -197,6 +197,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: animal
 prototypeToken:
   name: Worg (compagno animale)
   displayName: 0
@@ -292,12 +293,12 @@ flags:
 _stats:
   compendiumSource: null
   duplicateSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.21'
+  systemVersion: 14.88.28
   createdTime: 1738568009419
-  modifiedTime: 1760071960265
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932190637
+  lastModifiedBy: guOwSDi78TuzUGFU
   exportSource: null
 ownership:
   default: 0

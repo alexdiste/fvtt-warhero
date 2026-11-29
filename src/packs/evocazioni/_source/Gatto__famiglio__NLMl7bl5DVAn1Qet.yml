@@ -326,6 +326,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: pet
 prototypeToken:
   name: Gatto (famiglio)
   displayName: 0
@@ -420,12 +421,12 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.20'
+  systemVersion: 14.88.28
   createdTime: 1759987906065
-  modifiedTime: 1760071149289
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932234176
+  lastModifiedBy: guOwSDi78TuzUGFU
 _id: NLMl7bl5DVAn1Qet
 sort: 100000
 _key: '!actors!NLMl7bl5DVAn1Qet'

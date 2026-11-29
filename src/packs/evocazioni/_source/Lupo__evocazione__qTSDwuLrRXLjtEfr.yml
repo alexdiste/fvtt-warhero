@@ -203,6 +203,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: summon
 prototypeToken:
   name: Lupo (evocazione)
   displayName: 0
@@ -292,12 +293,12 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.21'
+  systemVersion: 14.88.28
   createdTime: 1760072083975
-  modifiedTime: 1760072083997
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932208673
+  lastModifiedBy: guOwSDi78TuzUGFU
 _id: qTSDwuLrRXLjtEfr
 sort: 200000
 _key: '!actors!qTSDwuLrRXLjtEfr'

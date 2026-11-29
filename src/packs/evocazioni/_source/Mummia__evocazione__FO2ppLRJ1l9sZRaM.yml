@@ -203,6 +203,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: summon
 prototypeToken:
   name: Mummia (evocazione)
   displayName: 0
@@ -292,12 +293,12 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.21'
+  systemVersion: 14.88.28
   createdTime: 1760072099645
-  modifiedTime: 1760072099645
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932210459
+  lastModifiedBy: guOwSDi78TuzUGFU
 _id: FO2ppLRJ1l9sZRaM
 sort: 0
 _key: '!actors!FO2ppLRJ1l9sZRaM'

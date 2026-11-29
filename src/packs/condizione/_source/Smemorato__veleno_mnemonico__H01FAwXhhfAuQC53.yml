@@ -8,7 +8,7 @@ system:
   specialduration: endday
   durationvalue: 0
   durationunit: ''
-  shortdescription: '-2 a MEN fino a che non ti rimuovono il veleno o fino a fine del giorno'
+  shortdescription: -2 a MEN fino a che non ti rimuovono il veleno o fino a fine del giorno
   dcsave: 0
   incubationtime: ''
   diseaseduration: ''

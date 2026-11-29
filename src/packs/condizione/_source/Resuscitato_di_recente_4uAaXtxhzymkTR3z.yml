@@ -8,7 +8,7 @@ system:
   specialduration: infinite
   durationvalue: 0
   durationunit: ''
-  shortdescription: '-2  a tutte le stats'
+  shortdescription: -2  a tutte le stats
   dcsave: 0
   incubationtime: ''
   diseaseduration: ''

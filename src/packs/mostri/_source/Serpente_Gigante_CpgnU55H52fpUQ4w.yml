@@ -45,8 +45,7 @@ items:
     ownership:
       default: 0
     _key: '!actors.items!CpgnU55H52fpUQ4w.uaSOwSGbnN5b4aSk'
-img: >-
-  assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
+img: assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
 system:
   biodata:
     class: ''
@@ -248,8 +247,7 @@ prototypeToken:
   width: 2
   height: 2
   texture:
-    src: >-
-      assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
+    src: assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
     anchorX: 0.5
     anchorY: 0.5
     fit: contain

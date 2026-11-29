@@ -196,6 +196,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: animal
 prototypeToken:
   name: Aquila (compagno animale)
   displayName: 0
@@ -292,11 +293,11 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.41'
+  systemVersion: 14.88.28
   createdTime: 1760072265336
-  modifiedTime: 1767471908050
+  modifiedTime: 1795932158306
   lastModifiedBy: guOwSDi78TuzUGFU
 ownership:
   default: 0

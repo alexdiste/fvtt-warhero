@@ -1856,8 +1856,7 @@ pages:
     image: {}
     text:
       format: 1
-      content: >-
-        <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.eYrqTEKcctj4Ko79]{Stendardo}</p>
+      content: <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.eYrqTEKcctj4Ko79]{Stendardo}</p>
     video:
       controls: true
       volume: 0.5
@@ -2063,8 +2062,7 @@ pages:
     image: {}
     text:
       format: 1
-      content: >-
-        <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.v707q8qDUaBoPuto]{Calderone}</p>
+      content: <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.v707q8qDUaBoPuto]{Calderone}</p>
     video:
       controls: true
       volume: 0.5
@@ -2096,8 +2094,7 @@ pages:
     image: {}
     text:
       format: 1
-      content: >-
-        <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.IUDEJRZ0dcJgijws]{Incudine}</p>
+      content: <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.IUDEJRZ0dcJgijws]{Incudine}</p>
     video:
       controls: true
       volume: 0.5
@@ -2129,8 +2126,7 @@ pages:
     image: {}
     text:
       format: 1
-      content: >-
-        <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.WiYExrG7SnrispFa]{Pennello}</p>
+      content: <p>@UUID[Compendium.fvtt-warhero.equipaggiamento-per-classi.Item.WiYExrG7SnrispFa]{Pennello}</p>
     video:
       controls: true
       volume: 0.5

@@ -299,6 +299,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: summon
 prototypeToken:
   name: Spettro (evocazione)
   displayName: 30
@@ -394,11 +395,11 @@ flags:
   core: {}
 _stats:
   systemId: fvtt-warhero
-  systemVersion: 11.2.1
-  coreVersion: '14.360'
+  systemVersion: 14.88.28
+  coreVersion: '14.371'
   createdTime: 1680857278639
-  modifiedTime: 1760072083997
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932218338
+  lastModifiedBy: guOwSDi78TuzUGFU
   compendiumSource: null
   duplicateSource: null
   exportSource: null

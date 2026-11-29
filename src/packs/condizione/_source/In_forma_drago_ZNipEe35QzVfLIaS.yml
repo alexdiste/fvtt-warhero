@@ -8,7 +8,7 @@ system:
   specialduration: infinite
   durationvalue: 0
   durationunit: ''
-  shortdescription: '-5 al tpc'
+  shortdescription: -5 al tpc
   dcsave: 0
   incubationtime: ''
   diseaseduration: ''

@@ -217,6 +217,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: pet
 prototypeToken:
   name: Aquila (famiglio)
   displayName: 0
@@ -314,12 +315,12 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.20'
+  systemVersion: 14.88.28
   createdTime: 1759987904846
-  modifiedTime: 1759988043573
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932231212
+  lastModifiedBy: guOwSDi78TuzUGFU
 _id: bwP2lDjXTeRpXkn1
 sort: 400000
 _key: '!actors!bwP2lDjXTeRpXkn1'

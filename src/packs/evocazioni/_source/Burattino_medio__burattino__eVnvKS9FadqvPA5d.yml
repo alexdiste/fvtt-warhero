@@ -208,8 +208,7 @@ prototypeToken:
   appendNumber: false
   prependAdjective: false
   texture:
-    src: >-
-      imports/tokens/top_view/FA_Tokens/Creatures/Construct/Scarecrow_Medium_Construct_07.webp
+    src: imports/tokens/top_view/FA_Tokens/Creatures/Construct/Scarecrow_Medium_Construct_07.webp
     scaleX: 1.5
     scaleY: 1.5
     tint: '#ffffff'

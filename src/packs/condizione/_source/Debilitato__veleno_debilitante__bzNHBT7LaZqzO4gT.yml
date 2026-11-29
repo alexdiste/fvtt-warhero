@@ -8,7 +8,7 @@ system:
   specialduration: endday
   durationvalue: 5
   durationunit: minuti
-  shortdescription: '-2 a FIS fino a che non ti rimuvono il veleno.'
+  shortdescription: -2 a FIS fino a che non ti rimuvono il veleno.
   dcsave: 0
   incubationtime: ''
   diseaseduration: ''

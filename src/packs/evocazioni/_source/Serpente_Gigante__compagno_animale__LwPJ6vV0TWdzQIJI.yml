@@ -46,8 +46,7 @@ items:
     _id: uaSOwSGbnN5b4aSk
     sort: 0
     _key: '!actors.items!LwPJ6vV0TWdzQIJI.uaSOwSGbnN5b4aSk'
-img: >-
-  assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
+img: assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
 system:
   biodata:
     class: ''
@@ -241,6 +240,7 @@ system:
       style: edit
       disabled: true
       value: 0
+  kind: animal
 prototypeToken:
   name: Serpente
   displayName: 30
@@ -248,8 +248,7 @@ prototypeToken:
   width: 2
   height: 2
   texture:
-    src: >-
-      assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
+    src: assets/token/top_view/fa_tokens/Creatures/Beast/Giant_Constrictor_Snake_Huge_Beast_12.webp
     anchorX: 0.5
     anchorY: 0.5
     fit: contain
@@ -333,12 +332,12 @@ _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.360'
+  coreVersion: '14.371'
   systemId: fvtt-warhero
-  systemVersion: '13.21'
+  systemVersion: 14.88.28
   createdTime: 1759989217712
-  modifiedTime: 1760071641008
-  lastModifiedBy: lXFgtDDsvLskIOGw
+  modifiedTime: 1795932175884
+  lastModifiedBy: guOwSDi78TuzUGFU
 _id: LwPJ6vV0TWdzQIJI
 sort: 25000
 _key: '!actors!LwPJ6vV0TWdzQIJI'
