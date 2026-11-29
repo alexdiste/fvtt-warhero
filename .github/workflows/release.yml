@@ -6,6 +6,9 @@ on:
       - 'v*'
       - 's*'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,17 +21,17 @@ jobs:
         run: |
           RAW_TAG=${GITHUB_REF#refs/tags/}
           VERSION_NUMBER=${RAW_TAG#?}
-          echo "version_to_write=$VERSION_NUMBER" >> $GITHUB_OUTPUT
+          echo "version_to_write=$VERSION_NUMBER" >> "$GITHUB_OUTPUT"
           if [[ "$RAW_TAG" == s* ]]; then
-            echo "is_beta=false" >> $GITHUB_OUTPUT
-            echo "zip_name=fvtt-warhero.zip" >> $GITHUB_OUTPUT
-            echo "manifest_url=https://github.com/alexdiste/fvtt-warhero/releases/latest/download/system.json" >> $GITHUB_OUTPUT
-            echo "download_url=https://github.com/alexdiste/fvtt-warhero/releases/latest/download/fvtt-warhero.zip" >> $GITHUB_OUTPUT
+            echo "is_beta=false" >> "$GITHUB_OUTPUT"
+            echo "zip_name=fvtt-warhero.zip" >> "$GITHUB_OUTPUT"
+            echo "manifest_url=https://github.com/alexdiste/fvtt-warhero/releases/latest/download/system.json" >> "$GITHUB_OUTPUT"
+            echo "download_url=https://github.com/alexdiste/fvtt-warhero/releases/latest/download/fvtt-warhero.zip" >> "$GITHUB_OUTPUT"
           else
-            echo "is_beta=true" >> $GITHUB_OUTPUT
-            echo "zip_name=fvtt-warhero-$VERSION_NUMBER.zip" >> $GITHUB_OUTPUT
-            echo "manifest_url=https://github.com/alexdiste/fvtt-warhero/releases/download/$RAW_TAG/system.json" >> $GITHUB_OUTPUT
-            echo "download_url=https://github.com/alexdiste/fvtt-warhero/releases/download/$RAW_TAG/fvtt-warhero-$VERSION_NUMBER.zip" >> $GITHUB_OUTPUT
+            echo "is_beta=true" >> "$GITHUB_OUTPUT"
+            echo "zip_name=fvtt-warhero-$VERSION_NUMBER.zip" >> "$GITHUB_OUTPUT"
+            echo "manifest_url=https://github.com/alexdiste/fvtt-warhero/releases/download/$RAW_TAG/system.json" >> "$GITHUB_OUTPUT"
+            echo "download_url=https://github.com/alexdiste/fvtt-warhero/releases/download/$RAW_TAG/fvtt-warhero-$VERSION_NUMBER.zip" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Setup Node.js
@@ -42,16 +45,25 @@ jobs:
       - name: Compile Packs
         run: |
           mkdir -p packs
-          for dir in ./src/packs/*/ ; do
-            packname=$(basename "$dir")
-            fvtt package pack -n "$packname" --in "src/packs/$packname/_source" --out "packs" --id "fvtt-warhero" --type "System" --yaml
+          for dir in ./src/packs/*/; do
+            [ -d "$dir" ] || continue
+            packname=$(basename "${dir%/}")
+            if [ -d "src/packs/$packname/_source" ]; then
+              input_dir="src/packs/$packname/_source"
+            else
+              input_dir="src/packs/$packname"
+            fi
+            fvtt package pack -n "$packname" --in "$input_dir" --out "packs" --yaml
           done
 
-      - name: Update system.json with sed
+      - name: Update system.json
         run: |
-          sed -i 's/"version"[[:space:]]*:[[:space:]]*".*"/"version": "${{ steps.vars.outputs.version_to_write }}"/' system.json
-          sed -i 's|"manifest"[[:space:]]*:[[:space:]]*".*"|"manifest": "${{ steps.vars.outputs.manifest_url }}"|' system.json
-          sed -i 's|"download"[[:space:]]*:[[:space:]]*".*"|"download": "${{ steps.vars.outputs.download_url }}"|' system.json
+          jq \
+            --arg ver "${{ steps.vars.outputs.version_to_write }}" \
+            --arg man "${{ steps.vars.outputs.manifest_url }}" \
+            --arg dl "${{ steps.vars.outputs.download_url }}" \
+            '.version = $ver | .manifest = $man | .download = $dl' \
+            system.json > system.json.tmp && mv system.json.tmp system.json
 
       - name: Create Clean Zip
         run: |
@@ -62,7 +74,7 @@ jobs:
             -x ".*" "*/.*"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           prerelease: ${{ steps.vars.outputs.is_beta }}
           files: |
