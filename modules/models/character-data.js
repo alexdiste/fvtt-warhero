@@ -495,7 +495,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     //                       Editable: editing HP or Defence freezes only that stat
     //                       (hpManual / defManual).
     //   monster:            fully manual (no formula).
-    //   pc/summon/animal:   HP = 30 + STR×10 + race progression, Defence = 12 + DEX.
+    //   pc:                 HP = 30 + STR×10 + race progression, Defence = 12 + DEX.
+    //   summon/animal:      HP = 10 + STR×10, Defence = 12 + DEX.
     //
     // Stat reads happen after applyActiveEffects(), so buffs/debuffs flow through.
     // Level is computed inline because setLevel() runs later in WarheroActor.
@@ -527,7 +528,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       const xpVal = this.secondary?.xp?.value ?? 0;
       const level = this.hasProgression ? 1 + Math.floor(xpVal / 10) : 1;
 
-      this.attributes.hp.max = 30
+      const hpBase = this.kind === "pc" ? 30 : 10;
+      this.attributes.hp.max = hpBase
         + Math.max(0, postStr) * 10
         + raceHpPerLvl * Math.max(0, level - 1);
 
