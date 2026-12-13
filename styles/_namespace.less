@@ -77,7 +77,11 @@
   // ===== Sheet header =====
 
   .sheet-header {
-    .flex-vendor(0);
+    // Size to content instead of shrinking. With `flex: 0` the header was
+    // locked to its 17rem min-height (flex-basis 0 does not account for
+    // content) while `overflow: hidden` clipped the overflow, cutting the
+    // last row (sleep button) on actors with taller headers.
+    .flex-vendor-basis(0, auto);
     .flex-display();
     .flex-direction-row();
     .flex-wrap-wrap();
