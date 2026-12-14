@@ -88,11 +88,13 @@
           </div>
           {{/if}}
           {{/each}}
+          {{#if isGM}}
           <label class="actor-kind-select-wrapper" data-tooltip="{{localize "WH.ui.kind"}}">
             <select class="actor-kind-select" name="system.kind" data-dtype="String">
               {{selectOptions config.actorKinds selected=system.kind localize=true}}
             </select>
           </label>
+          {{/if}}
           {{#if (and system.isPet (or system.hpManual system.defManual))}}
           <button type="button" class="actor-sheet-button" data-action="reset-hpdef" data-tooltip="{{localize "WH.ui.resetHpDef"}}">
             <i class="fa-solid fa-rotate-left"></i>
